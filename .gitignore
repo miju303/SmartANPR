@@ -1,19 +1,17 @@
+
+# Python virtual environment
 venv/
+
+# Python cache files
 __pycache__/
 *.pyc
 
-# Personal webcam captures
-data/captured_frames/frame_*.jpg
-data/captured_frames/frame_*.png
-
-# Downloaded traffic video
-data/sample_videos/*.mp4
-# Dataset files
+# Dataset and captured data
 data/
 
-# YOLO prediction and training outputs
+# YOLO training and prediction outputs
 runs/
 
-# Model weights
+# Trained model weights
 models/
 *.pt
