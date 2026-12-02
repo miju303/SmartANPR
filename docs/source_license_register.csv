@@ -1,0 +1,3 @@
+
+Dataset_Name,Creator,Source_URL,Version,License,Dataset_Type,Class_Name,Usage_Notes
+Indian Number Plate Computer Vision Dataset,Quobotic,https://universe.roboflow.com/quobotic/indian-number-plate,3,CC BY 4.0,Object Detection,IndianNumberPlate,Attribution required; indicate modifications

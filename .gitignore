@@ -8,3 +8,12 @@ data/captured_frames/frame_*.png
 
 # Downloaded traffic video
 data/sample_videos/*.mp4
+# Dataset files
+data/
+
+# YOLO prediction and training outputs
+runs/
+
+# Model weights
+models/
+*.pt
