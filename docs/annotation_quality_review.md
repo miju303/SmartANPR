@@ -1,5 +1,5 @@
-
-# SmartANPR — Annotation Quality Review
+﻿
+# SmartANPR â€” Annotation Quality Review
 
 ## 1. Purpose
 
@@ -84,3 +84,18 @@ The dataset preparation and structural annotation validation stages are complete
 The prepared dataset is ready for YOLO11n model training and evaluation.
 
 Some additional near-duplicate pairs remain under review. Visual annotation quality has been checked through selected samples; exhaustive manual inspection of every annotation has not been completed.
+
+
+### Additional finding - Empty source annotation
+
+- Split: Validation
+- Image: BR9_jpg.rf.e9b3fd453fb6f72c905ac4d6160cda22.jpg
+- Original annotation: Empty label file.
+- Visual inspection: A vehicle number plate is visible.
+- Prepared dataset: Contains one YOLO bounding-box annotation.
+- Prepared annotation: Visually appears consistent with the number plate.
+- Action: Preserved the original source files and retained the prepared annotation.
+
+This finding demonstrates why visual annotation inspection is necessary in addition to automated validation.
+
+
