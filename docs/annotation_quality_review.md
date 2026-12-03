@@ -44,13 +44,19 @@ Visual inspection was performed on selected samples, not every image in the data
 
 ## 5. Duplicate Image Review
 
-- Exact duplicate image check: No exact duplicates found.
-- Near-duplicate image check: Six similar pairs remained within the training split.
-- Three confirmed cross-split duplicate pairs were removed from the active dataset.
-- One confirmed duplicate pair within the training split was reviewed and one copy was removed.
-- Remaining six near-duplicate pairs were retained pending further visual review.
+- Exact duplicate image check: No exact duplicates found in the prepared dataset.
+- Near-duplicate detection identified six candidate pairs, all within the training split.
+- All six candidate pairs were visually inspected.
+- The review identified mirrored versions and closely related photographs of the same vehicles.
+- Pixel-level comparisons using OpenCV were performed to investigate image similarity after horizontal flipping.
+- The reviewed groups included red car, white Toyota, silver Skoda, and red Fiat Punto images.
+- Some images were nearly pixel-identical after horizontal flipping, while others represented visually related but different photographs.
+- All 14 images in the reviewed groups have matching YOLO label files.
+- No additional files were deleted or moved during this review.
 
-Removed files and review backups were kept separately from the active dataset.
+Previously confirmed duplicate files removed during dataset preparation remain documented separately. Original source files and review backups were preserved.
+
+**Limitation:** Near-duplicate detection is based on visual similarity and does not establish that two images are identical source files. Mirrored or closely related images may still provide useful orientation or appearance variation during model training.
 
 ## 6. Bounding-Box and Dataset Checks
 
@@ -79,11 +85,17 @@ All active annotations passed the final structural validation checks.
 
 ## 8. Current Status
 
-The dataset preparation and structural annotation validation stages are complete.
+The dataset preparation, structural annotation validation, and initial near-duplicate review stages are complete.
 
-The prepared dataset is ready for YOLO11n model training and evaluation.
+The prepared dataset passed the final structural validation checks and is ready for YOLO11n model training and evaluation.
 
-Some additional near-duplicate pairs remain under review. Visual annotation quality has been checked through selected samples; exhaustive manual inspection of every annotation has not been completed.
+Six near-duplicate candidate pairs within the training split have been visually reviewed. Their similarity and possible mirrored relationships were investigated using OpenCV pixel comparisons.
+
+No further files were removed during this review. The original dataset remains preserved.
+
+Visual annotation quality has been checked through selected samples and reviewed near-duplicate groups. Exhaustive manual inspection of every annotation has not been completed.
+
+Further dataset balancing may be considered before future training experiments.
 
 
 ### Additional finding - Empty source annotation

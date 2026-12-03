@@ -1,21 +1,13 @@
-
 import cv2
 import numpy as np
+from pathlib import Path
 
-# Image paths
-image1_path = r"C:\D\train\images\377b225b-e978-4e7c-8e5e-f10d8effc336___Maruti-Suzuki-Ignis-Rear-view-94486-jpg_jpeg.rf.d6ecae4c72506e42472e9c000be4f13e.jpg"
-
-image2_path = r"C:\D\train\images\51d58875-0bdc-4488-84d9-8b7ad5883863___new_Maruti-Suzuki-Ignis-Rear-view-94486-jpg_jpeg.rf.050deb246ee776782c5f81558c858bdb.jpg"
-
-# Annotation paths
-label1_path = r"C:\D\train\labels\377b225b-e978-4e7c-8e5e-f10d8effc336___Maruti-Suzuki-Ignis-Rear-view-94486-jpg_jpeg.rf.d6ecae4c72506e42472e9c000be4f13e.txt"
-
-label2_path = r"C:\D\train\labels\51d58875-0bdc-4488-84d9-8b7ad5883863___new_Maruti-Suzuki-Ignis-Rear-view-94486-jpg_jpeg.rf.050deb246ee776782c5f81558c858bdb.txt"
+IMAGE_DIR = Path(r"C:\D\train\images")
+LABEL_DIR = Path(r"C:\D\train\labels")
 
 
 def draw_annotation(image_path, label_path, color, title):
-
-    image = cv2.imread(image_path)
+    image = cv2.imread(str(image_path))
 
     if image is None:
         raise FileNotFoundError(image_path)
@@ -23,26 +15,27 @@ def draw_annotation(image_path, label_path, color, title):
     height, width = image.shape[:2]
 
     with open(label_path, "r") as file:
-        values = file.readline().split()
+        lines = file.readlines()
 
-    class_id, x_center, y_center, box_width, box_height = map(float, values)
+    for line in lines:
+        values = line.strip().split()
 
-    x_center *= width
-    y_center *= height
-    box_width *= width
-    box_height *= height
+        if len(values) != 5:
+            continue
 
-    x1 = int(x_center - box_width / 2)
-    y1 = int(y_center - box_height / 2)
-    x2 = int(x_center + box_width / 2)
-    y2 = int(y_center + box_height / 2)
+        class_id, xc, yc, bw, bh = map(float, values)
 
-    cv2.rectangle(image, (x1, y1), (x2, y2), color, 2)
+        x1 = int((xc - bw / 2) * width)
+        y1 = int((yc - bh / 2) * height)
+        x2 = int((xc + bw / 2) * width)
+        y2 = int((yc + bh / 2) * height)
+
+        cv2.rectangle(image, (x1, y1), (x2, y2), color, 3)
 
     cv2.putText(
         image,
         title,
-        (20, 35),
+        (20, 40),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.8,
         color,
@@ -52,24 +45,50 @@ def draw_annotation(image_path, label_path, color, title):
     return image
 
 
-# Green = Image 1
-image1 = draw_annotation(
-    image1_path, label1_path, (0, 255, 0), "Image 1 - Green"
-)
+def resize_height(image, target_height=500):
+    scale = target_height / image.shape[0]
+    new_width = int(image.shape[1] * scale)
 
-# Red = Image 2
-image2 = draw_annotation(
-    image2_path, label2_path, (0, 0, 255), "Image 2 - Red"
-)
+    return cv2.resize(image, (new_width, target_height))
 
-# Display side by side
-comparison = np.hstack((image1, image2))
 
-cv2.imshow("Bounding Box Comparison", comparison)
+def main():
+    print("Enter the two image filenames from C:\\D\\train\\images")
 
-print("Left: Image 1 (Green)")
-print("Right: Image 2 (Red)")
-print("Press any key to close.")
+    filename1 = input("First image filename: ").strip()
+    filename2 = input("Second image filename: ").strip()
 
-cv2.waitKey(0)
-cv2.destroyAllWindows()
+    image1_path = IMAGE_DIR / filename1
+    image2_path = IMAGE_DIR / filename2
+
+    label1_path = LABEL_DIR / (Path(filename1).stem + ".txt")
+    label2_path = LABEL_DIR / (Path(filename2).stem + ".txt")
+
+    for path in [image1_path, image2_path, label1_path, label2_path]:
+        if not path.is_file():
+            raise FileNotFoundError(f"File not found: {path}")
+
+    image1 = draw_annotation(
+        image1_path, label1_path, (0, 255, 0), "IMAGE 1"
+    )
+
+    image2 = draw_annotation(
+        image2_path, label2_path, (0, 0, 255), "IMAGE 2"
+    )
+
+    image1 = resize_height(image1)
+    image2 = resize_height(image2)
+
+    comparison = np.hstack((image1, image2))
+
+    print("Left: Image 1 (Green bounding box)")
+    print("Right: Image 2 (Red bounding box)")
+    print("Press any key to close.")
+
+    cv2.imshow("Near Duplicate Annotation Review", comparison)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+if __name__ == "__main__":
+    main()
